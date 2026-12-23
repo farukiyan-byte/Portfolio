@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* ফন্ট ইমপোর্ট */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+        
+        body { 
+            font-family:'Inter', sans-serif; 
+            background:#030d1a; 
+            color: white;
+            padding: 60px 20px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* অ্যানিমেটেড ক্যানভাস ব্যাকগ্রাউন্ড */
+        canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%; height: 100%;
+            z-index: -1; /* কার্ডের নিচে থাকবে */
+        }
+
+        /* সেকশন হেডার */
+        .header-sec { 
+            text-align: center; 
+            margin-bottom: 40px; 
+            position: relative; 
+            z-index: 1; 
+        }
+        .header-sec.mt { margin-top: 80px; }
+
+        .sec-tag {
+            display: inline-block;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #1ac8a0;
+            border: 1px solid rgba(26,200,160,0.3);
+            padding: 8px 20px;
+            border-radius: 30px;
+            margin-bottom: 15px;
+            background: rgba(26,200,160,0.05);
+        }
+        .sec-title { font-size: 32px; font-weight: 800; }
+        .sec-title span { color: #e6b84a; }
+
+        /* স্কিল গ্রিড লেআউট */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* কার্ড ডিজাইন */
+        .skill-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            backdrop-filter: blur(10px); /* ব্যাকগ্রাউন্ড ঝাপসা করবে */
+        }
+
+        .skill-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: #1ac8a0;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(26,200,160,0.1);
+        }
+
+        /* আইকন স্টাইল */
+        .skill-icon {
+            font-size: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgba(26, 200, 160, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            color: #1ac8a0;
+            flex-shrink: 0;
+        }
+
+        .skill-name {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Hard Skills সাব-ক্যাটাগরি হেডিং */
+        .subcat-title {
+            max-width: 1000px;
+            margin: 0 auto 18px;
+            position: relative;
+            z-index: 1;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #e6b84a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .subcat-title::before {
+            content: "";
+            width: 4px;
+            height: 16px;
+            background: #1ac8a0;
+            border-radius: 2px;
+            display: inline-block;
+        }
+        .subcat-block {
+            margin-bottom: 36px;
+        }
+        .subcat-block:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="cv"></canvas>
+
+    <div class="header-sec">
+        <div class="sec-tag">Tech Stack</div>
+        <h2 class="sec-title">Programming <span>Skills</span></h2>
+    </div>
+
+    <div class="skills-container">
+        <div class="skill-card">
+            <div class="skill-icon">C</div>
+            <div class="skill-name">C Language</div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon">C++</div>
+            <div class="skill-name">C++ Programming</div>
+        </div>
+    </div>
+
+    <div class="header-sec mt">
+        <div class="sec-tag">Design & Tools</div>
+        <h2 class="sec-title">Productivity <span>Skills</span></h2>
+    </div>
+
+    <div class="skills-container" style="margin-bottom: 60px;">
+        <div class="skill-card">
+            <div class="skill-icon">🎨</div>
+            <div class="skill-name">Canva Design</div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon">📊</div>
+            <div class="skill-name">MS PowerPoint</div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-icon">📝</div>
+            <div class="skill-name">MS Word</div>
+        </div>
+    </div>
+
+    <div class="header-sec mt">
+        <div class="sec-tag">Hardware & Robotics</div>
+        <h2 class="sec-title">Hard <span>Skills</span></h2>
+    </div>
+
+    <div style="max-width:1000px; margin: 0 auto 80px; position:relative; z-index:1;">
+
+        <div class="subcat-block">
+            <div class="subcat-title">Drone Assembly & Soldering</div>
+            <div class="skills-container">
+                <div class="skill-card">
+                    <div class="skill-icon">🔩</div>
+                    <div class="skill-name">Component Assembly</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🎚️</div>
+                    <div class="skill-name">ESC Calibration</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🛰️</div>
+                    <div class="skill-name">Sensor Integration (IMU, Gyro, GPS)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="subcat-block">
+            <div class="subcat-title">Battery Pack Design & Fabrication</div>
+            <div class="skills-container">
+                <div class="skill-card">
+                    <div class="skill-icon">🔋</div>
+                    <div class="skill-name">Custom 4S Li-ion Battery Pack Assembly</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🔌</div>
+                    <div class="skill-name">BMS (Battery Management System) Wiring</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">✨</div>
+                    <div class="skill-name">Spot Welding & Cell Balancing</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="subcat-block">
+            <div class="subcat-title">Component Integration</div>
+            <div class="skills-container">
+                <div class="skill-card">
+                    <div class="skill-icon">🎚️</div>
+                    <div class="skill-name">ESC Calibration</div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🌀</div>
+                    <div class="skill-name">Brushless Motors (BLDC) Calibration</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="subcat-block">
+            <div class="subcat-title">Flight Controller Setup</div>
+            <div class="skills-container">
+                <div class="skill-card">
+                    <div class="skill-icon">🛠️</div>
+                    <div class="skill-name">Configuration & Calibration via Mission Planner / QGroundControl / Betaflight</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+<script>
+    const cv = document.getElementById('cv');
+    const ctx = cv.getContext('2d');
+    let W = cv.width = window.innerWidth;
+    let H = cv.height = window.innerHeight;
+    window.addEventListener('resize', () => { W = cv.width = innerWidth; H = cv.height = innerHeight; });
+
+    /* Stars */
+    const stars = Array.from({length: 100}, () => ({
+        x: Math.random()*W, y: Math.random()*H,
+        r: Math.random()*1.2+0.2,
+        a: Math.random()*0.5+0.1,
+        s: Math.random()*0.15+0.05,
+        t: Math.random()*Math.PI*2,
+    }));
+
+    /* Network nodes */
+    const nodes = Array.from({length: 25}, () => ({
+        x: Math.random()*W, y: Math.random()*H,
+        vx: (Math.random()-.5)*.3, vy: (Math.random()-.5)*.3,
+    }));
+
+    function draw() {
+        ctx.clearRect(0,0,W,H);
+        
+        /* Deep Background Gradient */
+        const bg = ctx.createRadialGradient(W*.5, H*.5, 0, W*.5, H*.5, W);
+        bg.addColorStop(0,'#06142a'); bg.addColorStop(1,'#02080f');
+        ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+
+        /* Stars Animation */
+        stars.forEach(s => {
+            s.t += 0.015; s.y -= s.s;
+            if (s.y < 0) { s.y = H; s.x = Math.random()*W; }
+            const a = s.a * (0.6 + 0.4*Math.sin(s.t));
+            ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+            ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.fill();
+        });
+
+        /* Connections Animation */
+        nodes.forEach(n => {
+            n.x += n.vx; n.y += n.vy;
+            if (n.x<0||n.x>W) n.vx*=-1;
+            if (n.y<0||n.y>H) n.vy*=-1;
+        });
+
+        const D = 180;
+        for (let i=0;i<nodes.length;i++) {
+            for (let j=i+1;j<nodes.length;j++) {
+                const dx=nodes[i].x-nodes[j].x, dy=nodes[i].y-nodes[j].y;
+                const d=Math.sqrt(dx*dx+dy*dy);
+                if (d<D) {
+                    ctx.beginPath();
+                    ctx.moveTo(nodes[i].x,nodes[i].y);
+                    ctx.lineTo(nodes[j].x,nodes[j].y);
+                    ctx.strokeStyle = `rgba(26,200,160,${(1-d/D)*0.15})`;
+                    ctx.lineWidth = 0.8; ctx.stroke();
+                }
+            }
+        }
+
+        requestAnimationFrame(draw);
+    }
+    draw();
+</script>
+</body>
+</html>
