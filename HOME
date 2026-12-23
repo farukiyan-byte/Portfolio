@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omor Faruk Rifat — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* Universal CSS Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #03070e;
+      --bg-center: #0b192c;
+      --surface: rgba(14, 22, 35, 0.72);
+      --surface-hover: rgba(22, 34, 52, 0.9);
+      --teal: #1ac8a0;
+      --teal-glow: rgba(26, 200, 160, 0.45);
+      --gold: #eab338;
+      --gold-light: #fde08d;
+      --text: #f8fafc;
+      --muted: #8fa1b8;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-top: rgba(255, 255, 255, 0.18);
+    }
+
+    html, body {
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 82% 66% at 50% 42%, var(--bg-center) 0%, #050c17 58%, var(--bg) 100%);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      position: relative;
+      line-height: 1.5;
+      perspective: 1200px;
+    }
+
+    /* Fullscreen Interactive 3D Holographic Canvas */
+    #cv {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Volumetric Aurora Mesh Glows */
+    .ambient-glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(130px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.42;
+      will-change: transform, opacity;
+    }
+
+    .glow-teal {
+      width: 48vw;
+      height: 48vw;
+      max-width: 660px;
+      max-height: 660px;
+      background: radial-gradient(circle, rgba(26, 200, 160, 0.52), rgba(14, 116, 144, 0.16) 55%, transparent 72%);
+      top: -14%;
+      left: -10%;
+      animation: auroraDriftTeal 14s ease-in-out infinite alternate;
+    }
+
+    .glow-gold {
+      width: 44vw;
+      height: 44vw;
+      max-width: 580px;
+      max-height: 580px;
+      background: radial-gradient(circle, rgba(234, 179, 56, 0.4), rgba(180, 83, 9, 0.14) 55%, transparent 72%);
+      bottom: -14%;
+      right: -10%;
+      animation: auroraDriftGold 17s ease-in-out infinite alternate;
+    }
+
+    .glow-core {
+      width: 36vw;
+      height: 36vw;
+      max-width: 460px;
+      max-height: 460px;
+      background: radial-gradient(circle, rgba(26, 200, 160, 0.2), rgba(234, 179, 56, 0.08) 45%, transparent 72%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.6;
+    }
+
+    /* Precision Engineering Micro-Grid + Vignette */
+    .tech-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(26, 200, 160, 0.036) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(26, 200, 160, 0.036) 1px, transparent 1px),
+        radial-gradient(circle at center, rgba(234, 179, 56, 0.07) 1px, transparent 1px);
+      background-size: 64px 64px, 64px 64px, 32px 32px;
+      mask-image: radial-gradient(ellipse 80% 74% at 50% 48%, #000 30%, transparent 96%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 74% at 50% 48%, #000 30%, transparent 96%);
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 48%, transparent 46%, rgba(1, 4, 9, 0.76) 100%);
+    }
+
+    /* Corner HUD Brackets */
+    .corner-bracket {
+      position: fixed;
+      width: 28px;
+      height: 28px;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.55;
+      filter: drop-shadow(0 0 8px rgba(26, 200, 160, 0.25));
+    }
+
+    .cb-tl {
+      top: 1.35rem;
+      left: 1.35rem;
+      border-top: 1.5px solid var(--teal);
+      border-left: 1.5px solid var(--teal);
+    }
+
+    .cb-tr {
+      top: 1.35rem;
+      right: 1.35rem;
+      border-top: 1.5px solid var(--gold);
+      border-right: 1.5px solid var(--gold);
+    }
+
+    .cb-bl {
+      bottom: 1.35rem;
+      left: 1.35rem;
+      border-bottom: 1.5px solid var(--gold);
+      border-left: 1.5px solid var(--gold);
+    }
+
+    .cb-br {
+      bottom: 1.35rem;
+      right: 1.35rem;
+      border-bottom: 1.5px solid var(--teal);
+      border-right: 1.5px solid var(--teal);
+    }
+
+    /* Vertical Side Edge Labels */
+    .side-label {
+      position: fixed;
+      top: 50%;
+      z-index: 2;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.26em;
+      color: rgba(143, 161, 184, 0.38);
+      text-transform: uppercase;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .side-left {
+      left: 1.4rem;
+      transform: translateY(-50%) rotate(-90deg);
+      transform-origin: center center;
+    }
+
+    .side-right {
+      right: 1.4rem;
+      transform: translateY(-50%) rotate(90deg);
+      transform-origin: center center;
+    }
+
+    /* Single-Screen Hero Stage */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.75rem 1.5rem 4.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    /* Re-enable pointer events on interactive foreground controls */
+    .badge,
+    .info-pill,
+    .social-btn,
+    .btn-hire,
+    .btn-phone,
+    .btn-cv,
+    .scroll {
+      pointer-events: auto;
+    }
+
+    /* Top Status Pill with Specular Rim */
+    .badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.58rem;
+      padding: 0.44rem 1.2rem;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(20, 46, 56, 0.72) 0%, rgba(10, 24, 32, 0.78) 100%);
+      border: 1px solid rgba(26, 200, 160, 0.36);
+      border-top-color: rgba(110, 243, 211, 0.55);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 1.65rem;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow:
+        0 0 26px rgba(26, 200, 160, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both, badgeGlowPulse 4s ease-in-out infinite;
+    }
+
+    .badge-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 10px var(--teal), 0 0 20px var(--teal);
+      animation: pulse 2.2s infinite ease-in-out;
+    }
+
+    /* Main Stacked Display Name */
+    .hero-name {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(2.95rem, 6.9vw, 5rem);
+      font-weight: 900;
+      line-height: 1.03;
+      letter-spacing: -0.032em;
+      color: #ffffff;
+      margin-bottom: 0;
+      filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.55));
+      animation: fadeUp 0.85s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .hero-name .first-name {
+      display: block;
+      background: linear-gradient(180deg, #ffffff 35%, #dbe7f5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-name .last-name {
+      display: block;
+      background: linear-gradient(110deg, #e5a92b 0%, #fde08d 32%, #eab338 58%, #fff1bf 75%, #e5a92b 100%);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 24px rgba(234, 179, 56, 0.22));
+      animation: gradientShimmer 5s linear infinite;
+    }
+
+    /* Glowing Energy Divider Line Under Rifat */
+    .name-divider {
+      position: relative;
+      width: min(230px, 56vw);
+      height: 2px;
+      margin: 1.25rem auto 1.35rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent 0%, var(--teal) 32%, var(--gold) 68%, transparent 100%);
+      box-shadow: 0 0 18px rgba(26, 200, 160, 0.45), 0 0 28px rgba(234, 179, 56, 0.25);
+      animation: fadeUp 0.85s 0.14s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .name-divider::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 12px var(--teal), 0 0 20px var(--gold);
+      transform: translate(-50%, -50%);
+    }
+
+    /* Subtitle Lines */
+    .hero-subtitle-group {
+      margin-bottom: 1.7rem;
+      animation: fadeUp 0.85s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .hero-role {
+      font-size: clamp(0.96rem, 1.8vw, 1.1rem);
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-role strong {
+      color: #f8fafc;
+      font-weight: 700;
+    }
+
+    .hero-tagline {
+      font-size: clamp(0.84rem, 1.6vw, 0.96rem);
+      color: #7d90a8;
+      letter-spacing: 0.012em;
+    }
+
+    .hero-tagline .dot-sep {
+      margin: 0 0.48rem;
+      color: rgba(26, 200, 160, 0.55);
+    }
+
+    /* Row 1: Glassmorphic Info Pills with Top Specular Highlight */
+    .info-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-bottom: 1.35rem;
+      animation: fadeUp 0.85s 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .info-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.46rem;
+      padding: 0.46rem 0.98rem;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(22, 34, 52, 0.78) 0%, rgba(12, 20, 32, 0.82) 100%);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-top);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #d4dfed;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease, color 0.28s ease;
+    }
+
+    .info-pill:hover {
+      transform: translateY(-2.5px);
+      border-color: rgba(26, 200, 160, 0.48);
+      box-shadow: 0 8px 22px rgba(26, 200, 160, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .pill-icon {
+      font-size: 0.88rem;
+      line-height: 1;
+    }
+
+    /* Row 2: Social Links (Facebook, LinkedIn, Instagram) */
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.72rem;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.85s 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.54rem;
+      padding: 0.58rem 1.18rem;
+      border-radius: 11px;
+      background: linear-gradient(180deg, rgba(22, 33, 50, 0.78) 0%, rgba(12, 19, 31, 0.84) 100%);
+      border: 1px solid var(--border);
+      border-top-color: var(--border-top);
+      color: #e2ecf8;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(180deg, rgba(30, 45, 68, 0.9) 0%, rgba(16, 26, 42, 0.92) 100%);
+      border-color: rgba(26, 200, 160, 0.42);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42), 0 0 18px rgba(26, 200, 160, 0.14);
+      color: #ffffff;
+    }
+
+    .social-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .icon-fb {
+      color: #3b82f6;
+    }
+
+    .icon-li {
+      color: #38bdf8;
+    }
+
+    .icon-ig {
+      color: #f43f5e;
+    }
+
+    /* Row 3 & Row 4: Action Buttons */
+    .cta-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.95rem;
+      width: 100%;
+      animation: fadeUp 0.85s 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .cta-row-primary {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    /* Solid Glowing Emerald/Teal Hire Me Button */
+    .btn-hire {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.8rem 1.7rem;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #25e2b6 0%, #16b993 100%);
+      color: #031411;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      box-shadow:
+        0 0 32px rgba(26, 200, 160, 0.44),
+        0 10px 24px rgba(26, 200, 160, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, filter 0.3s ease;
+      will-change: transform;
+    }
+
+    .btn-hire:hover {
+      box-shadow:
+        0 0 44px rgba(26, 200, 160, 0.65),
+        0 14px 32px rgba(26, 200, 160, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      filter: brightness(1.06);
+    }
+
+    /* Phone Button */
+    .btn-phone {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.8rem 1.55rem;
+      border-radius: 11px;
+      background: linear-gradient(180deg, rgba(22, 33, 50, 0.82) 0%, rgba(12, 19, 31, 0.88) 100%);
+      color: #e8eff8;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-top-color: var(--border-top);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      will-change: transform;
+    }
+
+    .btn-phone:hover {
+      background: var(--surface-hover);
+      border-color: rgba(236, 72, 153, 0.52);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 20px rgba(236, 72, 153, 0.16);
+    }
+
+    .btn-phone svg {
+      color: #f43f5e;
+    }
+
+    /* Row 4: Centered Dark Download CV Button with Gold Icon & Text */
+    .btn-cv {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.74rem 1.7rem;
+      border-radius: 11px;
+      background: linear-gradient(180deg, rgba(22, 28, 38, 0.88) 0%, rgba(11, 16, 25, 0.92) 100%);
+      color: var(--gold);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      border: 1px solid rgba(234, 179, 56, 0.34);
+      border-top-color: rgba(253, 224, 141, 0.42);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(253, 224, 141, 0.12);
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+      will-change: transform;
+    }
+
+    .btn-cv:hover {
+      background: linear-gradient(180deg, rgba(46, 38, 22, 0.85) 0%, rgba(22, 20, 18, 0.92) 100%);
+      border-color: rgba(234, 179, 56, 0.72);
+      box-shadow: 0 12px 30px rgba(234, 179, 56, 0.26), inset 0 1px 0 rgba(253, 224, 141, 0.28);
+      color: var(--gold-light);
+    }
+
+    .btn-cv svg {
+      transition: transform 0.3s ease;
+    }
+
+    .btn-cv:hover svg {
+      transform: translateY(2px);
+    }
+
+    /* Specular Sweep Across Action Buttons */
+    .btn-hire::after,
+    .btn-phone::after,
+    .btn-cv::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.65s ease;
+      pointer-events: none;
+    }
+
+    .btn-hire:hover::after,
+    .btn-phone:hover::after,
+    .btn-cv:hover::after {
+      left: 145%;
+    }
+
+    /* Bottom Scroll Indicator */
+    .scroll {
+      position: absolute;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      color: rgba(143, 161, 184, 0.58);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      user-select: none;
+      animation: fadeUp 0.85s 0.55s cubic-bezier(0.16, 1, 0.3, 1) both, floatBob 3.2s ease-in-out infinite;
+    }
+
+    .scroll-line {
+      position: relative;
+      width: 1.5px;
+      height: 24px;
+      background: linear-gradient(to bottom, rgba(26, 200, 160, 0.65), transparent);
+      overflow: hidden;
+    }
+
+    .scroll-line::after {
+      content: '';
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--gold), #ffffff);
+      animation: scrollBeacon 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 50;
+      background: rgba(10, 19, 32, 0.94);
+      border: 1px solid var(--teal);
+      color: var(--text);
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Keyframes */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.45);
+        opacity: 0.65;
+      }
+    }
+
+    @keyframes badgeGlowPulse {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(26, 200, 160, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      }
+      50% {
+        box-shadow: 0 0 32px rgba(26, 200, 160, 0.32), inset 0 1px 0 rgba(253, 224, 141, 0.25);
+      }
+    }
+
+    @keyframes gradientShimmer {
+      0% {
+        background-position: 0% 50%;
+      }
+      100% {
+        background-position: 240% 50%;
+      }
+    }
+
+    @keyframes auroraDriftTeal {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      100% {
+        transform: translate3d(6vw, 4vh, 0) scale(1.14);
+      }
+    }
+
+    @keyframes auroraDriftGold {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      100% {
+        transform: translate3d(-6vw, -4vh, 0) scale(1.16);
+      }
+    }
+
+    @keyframes floatBob {
+      0%, 100% {
+        transform: translateX(-50%) translateY(0);
+      }
+      50% {
+        transform: translateX(-50%) translateY(-4px);
+      }
+    }
+
+    @keyframes scrollBeacon {
+      0% {
+        top: -100%;
+      }
+      100% {
+        top: 100%;
+      }
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .side-label,
+      .corner-bracket {
+        display: none;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .hero {
+        padding: 2.5rem 1.1rem 4.5rem;
+      }
+
+      .cta-row-primary {
+        width: 100%;
+      }
+
+      .btn-hire,
+      .btn-phone,
+      .btn-cv {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Volumetric Background Glows & Grid -->
+  <div class="ambient-glow glow-teal"></div>
+  <div class="ambient-glow glow-gold"></div>
+  <div class="ambient-glow glow-core"></div>
+  <div class="tech-grid"></div>
+  <div class="vignette"></div>
+
+  <!-- Corner HUD Brackets -->
+  <div class="corner-bracket cb-tl" aria-hidden="true"></div>
+  <div class="corner-bracket cb-tr" aria-hidden="true"></div>
+  <div class="corner-bracket cb-bl" aria-hidden="true"></div>
+  <div class="corner-bracket cb-br" aria-hidden="true"></div>
+
+  <!-- Vertical Edge Labels -->
+  <div class="side-label side-left">PORTFOLIO &middot; 2026</div>
+  <div class="side-label side-right">CSE &middot; DIU &middot; BD</div>
+
+  <!-- Interactive 3D Holographic Constellation Canvas -->
+  <canvas id="cv"></canvas>
+
+  <!-- Main Single-Screen Hero Section -->
+  <main class="hero" id="heroStage">
+    <!-- Top Status Pill -->
+    <div class="badge">
+      <span class="badge-dot"></span>
+      <span>OPEN TO OPPORTUNITIES</span>
+    </div>
+
+    <!-- Main Stacked Name -->
+    <h1 class="hero-name">
+      <span class="first-name">Omor Faruk</span>
+      <span class="last-name">Rifat</span>
+    </h1>
+
+    <!-- Teal-to-Gold Energy Divider -->
+    <div class="name-divider" aria-hidden="true"></div>
+
+    <!-- Subtitle Lines -->
+    <div class="hero-subtitle-group">
+      <p class="hero-role"><strong>CSE Student</strong> at Daffodil International University</p>
+      <p class="hero-tagline">
+        Passionate about Programming<span class="dot-sep">&middot;</span>Problem Solving<span class="dot-sep">&middot;</span>Building Things
+      </p>
+    </div>
+
+    <!-- Row 1: 4 Info Pills -->
+    <div class="info-pills">
+      <span class="info-pill">
+        <span class="pill-icon" aria-hidden="true">&#127891;</span>
+        <span>6th Semester</span>
+      </span>
+      <span class="info-pill">
+        <span class="pill-icon" aria-hidden="true">&#128187;</span>
+        <span>C &middot; C++</span>
+      </span>
+      <span class="info-pill">
+        <span class="pill-icon" aria-hidden="true">&#128205;</span>
+        <span>Bangladesh</span>
+      </span>
+      <span class="info-pill">
+        <span class="pill-icon" aria-hidden="true">&#127891;</span>
+        <span>CSE Department</span>
+      </span>
+    </div>
+
+    <!-- Row 2: 3 Social Buttons -->
+    <div class="social-row">
+      <a class="social-btn" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <svg class="icon-fb" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+        </svg>
+        <span>Facebook</span>
+      </a>
+
+      <a class="social-btn" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <svg class="icon-li" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/>
+        </svg>
+        <span>LinkedIn</span>
+      </a>
+
+      <a class="social-btn" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg class="icon-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span>Instagram</span>
+      </a>
+    </div>
+
+    <!-- Row 3 & Row 4: Action Buttons -->
+    <div class="cta-wrapper">
+      <div class="cta-row-primary">
+        <a class="btn-hire" href="mailto:omorfarukrifat559@gmail.com">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span>Hire Me</span>
+        </a>
+
+        <a class="btn-phone" href="tel:01743429991" id="phoneBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>01743429991</span>
+        </a>
+      </div>
+
+      <!-- Secondary Centered Download CV Button -->
+      <button type="button" class="btn-cv" id="downloadCvBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Download CV</span>
+      </button>
+    </div>
+
+    <!-- Bottom Center Scroll Indicator -->
+    <div class="scroll">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </main>
+
+  <!-- Feedback Toast -->
+  <div class="toast" id="cvToast" role="status" aria-live="polite">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1ac8a0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastText">Downloading Omor_Faruk_Rifat_CV.pdf...</span>
+  </div>
+
+  <script>
+    /**
+     * 1. Next-Gen 3D Depth-Projected Holographic Constellation,
+     *    Dual Telemetry HUD Rings with Degree Ticks, Shooting Data Streaks,
+     *    Dynamic Cursor Energy Aura & Multi-Ring Shockwave Ripples
+     */
+    (function initConstellation() {
+      const canvas = document.getElementById('cv');
+      const heroStage = document.getElementById('heroStage');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let particles = [];
+      let ripples = [];
+      let streaks = [];
+      let frameTime = 0;
+      let lastInteractionTime = 0;
+      let animId = null;
+
+      const mouse = {
+        x: null,
+        y: null,
+        smoothX: null,
+        smoothY: null,
+        active: false,
+        radius: 195
+      };
+
+      const COLORS = [
+        { r: 26, g: 200, b: 160 }, // Emerald Teal #1ac8a0
+        { r: 234, g: 179, b: 56 }  // Solar Gold #eab338
+      ];
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const nextWidth = Math.max(Math.round(rect.width || window.innerWidth || document.documentElement.clientWidth), 1);
+        const nextHeight = Math.max(Math.round(rect.height || window.innerHeight || document.documentElement.clientHeight), 1);
+
+        if (nextWidth === width && nextHeight === height && particles.length > 0) return;
+
+        width = nextWidth;
+        height = nextHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        createParticles();
+      }
+
+      function createParticles() {
+        const count = Math.min(Math.max(Math.floor((width * height) / 11000), 42), 130);
+        particles = [];
+
+        for (let i = 0; i < count; i++) {
+          const isGold = i % 4 === 0;
+          const color = isGold ? COLORS[1] : COLORS[0];
+          // 3D depth layer (0.35 far background -> 1.25 near foreground)
+          const z = 0.35 + Math.random() * 0.9;
+
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.45 * z,
+            vy: (Math.random() - 0.5) * 0.45 * z,
+            baseRadius: (isGold ? Math.random() * 1.9 + 1.3 : Math.random() * 1.5 + 1.0) * z,
+            z: z,
+            phase: Math.random() * Math.PI * 2,
+            color: color,
+            alpha: Math.min((Math.random() * 0.45 + 0.38) * z, 0.95)
+          });
+        }
+      }
+
+      function spawnStreak() {
+        const fromLeft = Math.random() > 0.5;
+        const isGold = Math.random() > 0.65;
+        const startX = fromLeft ? -60 : width + 60;
+        const startY = Math.random() * height * 0.85;
+        const angle = fromLeft ? (Math.random() * 0.35 - 0.17) : (Math.PI + (Math.random() * 0.35 - 0.17));
+        const speed = 7 + Math.random() * 6;
+
+        streaks.push({
+          x: startX,
+          y: startY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          length: 75 + Math.random() * 75,
+          alpha: 0.65,
+          isGold: isGold
+        });
+      }
+
+      function spawnRipple(x, y) {
+        if (typeof x !== 'number' || typeof y !== 'number' || Number.isNaN(x) || Number.isNaN(y)) return;
+        const maxR = Math.min(width, height) * 0.4;
+        ripples.push({
+          x: x,
+          y: y,
+          radius: 8,
+          maxRadius: maxR,
+          alpha: 0.78,
+          isGold: false
+        });
+        ripples.push({
+          x: x,
+          y: y,
+          radius: 2,
+          maxRadius: maxR * 0.68,
+          alpha: 0.58,
+          isGold: true
+        });
+      }
+
+      function updatePointerFromClient(clientX, clientY, shouldRipple) {
+        if (typeof clientX !== 'number' || typeof clientY !== 'number') return;
+        const rect = canvas.getBoundingClientRect();
+        const relX = clientX - rect.left;
+        const relY = clientY - rect.top;
+
+        if (relX >= -20 && relX <= rect.width + 20 && relY >= -20 && relY <= rect.height + 20) {
+          mouse.x = relX;
+          mouse.y = relY;
+          mouse.active = true;
+          lastInteractionTime = performance.now();
+
+          if (shouldRipple) {
+            spawnRipple(relX, relY);
+          }
+        }
+      }
+
+      function drawTelemetryHud() {
+        const cx = width * 0.5;
+        const cy = height * 0.48;
+        const offsetX = mouse.smoothX !== null ? (mouse.smoothX - cx) * 0.05 : 0;
+        const offsetY = mouse.smoothY !== null ? (mouse.smoothY - cy) * 0.05 : 0;
+        const outerR = Math.min(width, height) * 0.38;
+        const innerR = outerR * 0.71;
+        const coreR = outerR * 0.46;
+
+        ctx.save();
+        ctx.translate(cx + offsetX, cy + offsetY);
+
+        // Outer Dashed Telemetry Ring
+        ctx.save();
+        ctx.rotate(frameTime * 0.0022);
+        ctx.beginPath();
+        ctx.setLineDash([3, 14]);
+        ctx.strokeStyle = 'rgba(26, 200, 160, 0.13)';
+        ctx.lineWidth = 1.1;
+        ctx.arc(0, 0, outerR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Cardinal Degree Ticks on Outer Ring
+        ctx.setLineDash([]);
+        for (let a = 0; a < 360; a += 30) {
+          const rad = (a * Math.PI) / 180;
+          const r1 = outerR - 4;
+          const r2 = a % 90 === 0 ? outerR + 8 : outerR + 3;
+          ctx.beginPath();
+          ctx.strokeStyle = a % 90 === 0 ? 'rgba(234, 179, 56, 0.28)' : 'rgba(26, 200, 160, 0.15)';
+          ctx.lineWidth = a % 90 === 0 ? 1.5 : 0.9;
+          ctx.moveTo(Math.cos(rad) * r1, Math.sin(rad) * r1);
+          ctx.lineTo(Math.cos(rad) * r2, Math.sin(rad) * r2);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Inner Counter-Rotating Gold Arc Ring
+        ctx.save();
+        ctx.rotate(-frameTime * 0.0036);
+        ctx.beginPath();
+        ctx.setLineDash([34, 68]);
+        ctx.strokeStyle = 'rgba(234, 179, 56, 0.16)';
+        ctx.lineWidth = 1.35;
+        ctx.arc(0, 0, innerR, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // Subtle Innermost Orbital Pulse Ring
+        ctx.save();
+        ctx.rotate(frameTime * 0.0048);
+        ctx.beginPath();
+        ctx.setLineDash([12, 48]);
+        ctx.strokeStyle = 'rgba(26, 200, 160, 0.12)';
+        ctx.lineWidth = 1;
+        ctx.arc(0, 0, coreR, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.restore();
+      }
+
+      function drawCursorAura(isIdle) {
+        if (mouse.smoothX === null || mouse.smoothY === null) return;
+
+        // Soft volumetric radial energy aura following the cursor
+        const auraRadius = isIdle ? 130 : 185;
+        const grad = ctx.createRadialGradient(
+          mouse.smoothX,
+          mouse.smoothY,
+          0,
+          mouse.smoothX,
+          mouse.smoothY,
+          auraRadius
+        );
+        grad.addColorStop(0, isIdle ? 'rgba(26, 200, 160, 0.06)' : 'rgba(26, 200, 160, 0.13)');
+        grad.addColorStop(0.55, isIdle ? 'rgba(234, 179, 56, 0.02)' : 'rgba(234, 179, 56, 0.05)');
+        grad.addColorStop(1, 'rgba(6, 11, 19, 0)');
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(mouse.smoothX, mouse.smoothY, auraRadius, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Precision Holographic Reticle when actively interacting
+        if (!isIdle) {
+          ctx.save();
+          ctx.translate(mouse.smoothX, mouse.smoothY);
+          ctx.rotate(frameTime * 0.025);
+          ctx.beginPath();
+          ctx.setLineDash([8, 8]);
+          ctx.strokeStyle = 'rgba(26, 200, 160, 0.36)';
+          ctx.lineWidth = 1.2;
+          ctx.arc(0, 0, 18, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      function draw() {
+        frameTime += 1;
+        ctx.clearRect(0, 0, width, height);
+
+        const now = performance.now();
+        const isIdle = !mouse.active || (now - lastInteractionTime > 2600);
+
+        if (!isIdle && mouse.x !== null && mouse.y !== null) {
+          if (mouse.smoothX === null) {
+            mouse.smoothX = mouse.x;
+            mouse.smoothY = mouse.y;
+          } else {
+            mouse.smoothX += (mouse.x - mouse.smoothX) * 0.15;
+            mouse.smoothY += (mouse.y - mouse.smoothY) * 0.15;
+          }
+
+          // Subtle 3D perspective tilt on central hero stage
+          if (heroStage && width > 768) {
+            const normX = (mouse.smoothX / width - 0.5) * 2;
+            const normY = (mouse.smoothY / height - 0.5) * 2;
+            heroStage.style.transform = `rotateX(${(-normY * 2.4).toFixed(2)}deg) rotateY(${(normX * 2.8).toFixed(2)}deg)`;
+          }
+        } else {
+          const orbitX = width * 0.5 + Math.cos(frameTime * 0.011) * (width * 0.25);
+          const orbitY = height * 0.48 + Math.sin(frameTime * 0.017) * (height * 0.19);
+          if (mouse.smoothX === null) {
+            mouse.smoothX = orbitX;
+            mouse.smoothY = orbitY;
+          } else {
+            mouse.smoothX += (orbitX - mouse.smoothX) * 0.03;
+            mouse.smoothY += (orbitY - mouse.smoothY) * 0.03;
+          }
+          if (heroStage && heroStage.style.transform) {
+            heroStage.style.transform = '';
+          }
+        }
+
+        drawCursorAura(isIdle);
+        drawTelemetryHud();
+
+        // Periodically launch subtle shooting data streaks
+        if (frameTime % 150 === 0 && streaks.length < 3) {
+          spawnStreak();
+        }
+
+        for (let s = streaks.length - 1; s >= 0; s--) {
+          const st = streaks[s];
+          st.x += st.vx;
+          st.y += st.vy;
+          st.alpha *= 0.992;
+
+          const tailX = st.x - (st.vx / Math.hypot(st.vx, st.vy)) * st.length;
+          const tailY = st.y - (st.vy / Math.hypot(st.vx, st.vy)) * st.length;
+          const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+          const rgb = st.isGold ? '234, 179, 56' : '26, 200, 160';
+          grad.addColorStop(0, `rgba(${rgb}, ${st.alpha})`);
+          grad.addColorStop(1, `rgba(${rgb}, 0)`);
+
+          ctx.beginPath();
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.4;
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(tailX, tailY);
+          ctx.stroke();
+
+          if (st.x < -160 || st.x > width + 160 || st.y < -160 || st.y > height + 160 || st.alpha < 0.03) {
+            streaks.splice(s, 1);
+          }
+        }
+
+        // Render Click/Tap Shockwave Ripples
+        for (let r = ripples.length - 1; r >= 0; r--) {
+          const rp = ripples[r];
+          rp.radius += 4.5;
+          rp.alpha *= 0.955;
+
+          const col = rp.isGold ? '234, 179, 56' : '26, 200, 160';
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(${col}, ${rp.alpha})`;
+          ctx.lineWidth = 1.5;
+          ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
+          ctx.stroke();
+
+          if (rp.alpha < 0.015 || rp.radius > rp.maxRadius) {
+            ripples.splice(r, 1);
+          }
+        }
+
+        const maxDist = width < 640 ? 120 : 158;
+
+        // Render 3D Depth-Projected Constellation Particles & Magnetic Field Links
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < -14) p.x = width + 14;
+          if (p.x > width + 14) p.x = -14;
+          if (p.y < -14) p.y = height + 14;
+          if (p.y > height + 14) p.y = -14;
+
+          for (let r = 0; r < ripples.length; r++) {
+            const rp = ripples[r];
+            const dxR = p.x - rp.x;
+            const dyR = p.y - rp.y;
+            const distR = Math.hypot(dxR, dyR);
+            if (Math.abs(distR - rp.radius) < 26 && distR > 0) {
+              p.x += (dxR / distR) * 1.25 * p.z;
+              p.y += (dyR / distR) * 1.25 * p.z;
+            }
+          }
+
+          if (mouse.smoothX !== null && mouse.smoothY !== null) {
+            const dxMouse = p.x - mouse.smoothX;
+            const dyMouse = p.y - mouse.smoothY;
+            const distMouse = Math.hypot(dxMouse, dyMouse);
+
+            if (distMouse < mouse.radius && distMouse > 0) {
+              const force = (mouse.radius - distMouse) / mouse.radius;
+              const repelStrength = isIdle ? 0.5 : 1.75;
+              const lineStrength = isIdle ? 0.28 : 0.54;
+
+              p.x += (dxMouse / distMouse) * force * repelStrength * p.z;
+              p.y += (dyMouse / distMouse) * force * repelStrength * p.z;
+
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, ${force * lineStrength})`;
+              ctx.lineWidth = 1.05;
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(mouse.smoothX, mouse.smoothY);
+              ctx.stroke();
+            }
+          }
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dx = p.x - p2.x;
+            const dy = p.y - p2.y;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist < maxDist) {
+              const opacity = (1 - dist / maxDist) * 0.28 * Math.min(p.z, p2.z);
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, ${opacity})`;
+              ctx.lineWidth = 0.82;
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+            }
+          }
+
+          const pulseFactor = 0.82 + 0.26 * Math.sin(frameTime * 0.045 + p.phase);
+          const currentRadius = p.baseRadius * pulseFactor;
+
+          // Foreground Bokeh Glow Halo
+          if (p.z > 0.85) {
+            ctx.beginPath();
+            ctx.fillStyle = `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, ${p.alpha * 0.25})`;
+            ctx.arc(p.x, p.y, currentRadius * 3.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, ${Math.min(p.alpha * pulseFactor, 0.98)})`;
+          ctx.arc(p.x, p.y, currentRadius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        animId = requestAnimationFrame(draw);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && animId) {
+          cancelAnimationFrame(animId);
+          animId = null;
+        } else if (!document.hidden && !animId) {
+          draw();
+        }
+      });
+
+      const eventTargets = [window, document, document.body, canvas].filter(Boolean);
+      const moveEvents = ['mousemove', 'pointermove', 'pointerover', 'pointerenter'];
+
+      eventTargets.forEach((target) => {
+        moveEvents.forEach((evtName) => {
+          target.addEventListener(
+            evtName,
+            (e) => updatePointerFromClient(e.clientX, e.clientY, false),
+            { passive: true, capture: true }
+          );
+        });
+
+        target.addEventListener(
+          'pointerdown',
+          (e) => updatePointerFromClient(e.clientX, e.clientY, true),
+          { passive: true, capture: true }
+        );
+
+        target.addEventListener(
+          'click',
+          (e) => {
+            if (e.detail > 0) updatePointerFromClient(e.clientX, e.clientY, true);
+          },
+          { passive: true, capture: true }
+        );
+
+        target.addEventListener(
+          'touchstart',
+          (e) => {
+            if (e.touches && e.touches.length > 0) {
+              const t = e.touches[0];
+              updatePointerFromClient(t.clientX, t.clientY, true);
+            }
+          },
+          { passive: true, capture: true }
+        );
+
+        target.addEventListener(
+          'touchmove',
+          (e) => {
+            if (e.touches && e.touches.length > 0) {
+              const t = e.touches[0];
+              updatePointerFromClient(t.clientX, t.clientY, false);
+            }
+          },
+          { passive: true, capture: true }
+        );
+      });
+
+      document.addEventListener('mouseleave', () => {
+        mouse.active = false;
+      });
+
+      window.addEventListener('blur', () => {
+        mouse.active = false;
+      });
+
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => resizeCanvas());
+        ro.observe(document.documentElement);
+        ro.observe(canvas);
+      }
+
+      resizeCanvas();
+      spawnStreak();
+      draw();
+    })();
+
+    /**
+     * 2. Subtle Magnetic Hover Physics for Action Buttons
+     */
+    (function initMagneticButtons() {
+      const magneticEls = document.querySelectorAll('.btn-hire, .btn-phone, .btn-cv');
+      magneticEls.forEach((el) => {
+        el.addEventListener('mousemove', (e) => {
+          const rect = el.getBoundingClientRect();
+          const relX = e.clientX - rect.left - rect.width / 2;
+          const relY = e.clientY - rect.top - rect.height / 2;
+          el.style.transform = `translate(${relX * 0.14}px, ${relY * 0.2 - 2}px)`;
+        });
+        el.addEventListener('mouseleave', () => {
+          el.style.transform = '';
+        });
+      });
+    })();
+
+    /**
+     * 3. Client-Side CV PDF Generator & Clipboard Copy Feedback
+     */
+    (function initInteractions() {
+      const btn = document.getElementById('downloadCvBtn');
+      const phoneBtn = document.getElementById('phoneBtn');
+      const toast = document.getElementById('cvToast');
+      const toastText = document.getElementById('toastText');
+
+      function showToast(message) {
+        if (!toast || !toastText) return;
+        toastText.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3200);
+      }
+
+      if (phoneBtn) {
+        phoneBtn.addEventListener('click', function () {
+          try {
+            const tempInput = document.createElement('input');
+            tempInput.value = '01743429991';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Phone number copied: 01743429991');
+          } catch (err) {
+            // Fallback to native tel: link behavior
+          }
+        });
+      }
+
+      if (!btn) return;
+
+      function escapePdfText(str) {
+        return str.replace(/[^\x20-\x7E]/g, '-').replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+      }
+
+      function buildCvPdfString() {
+        const lines = [
+          { text: 'OMOR FARUK RIFAT', size: 20, bold: true, y: 745 },
+          { text: 'B.Sc. in Computer Science & Engineering (6th Semester)', size: 11, bold: false, y: 726 },
+          { text: 'Daffodil International University (DIU), Dhaka, Bangladesh', size: 10.5, bold: false, y: 711 },
+          { text: 'Email: omorfarukrifat559@gmail.com  |  Phone: 01743429991', size: 10, bold: false, y: 694 },
+          { text: '------------------------------------------------------------------------------------------------', size: 10, bold: false, y: 680 },
+
+          { text: 'PROFILE SUMMARY', size: 12.5, bold: true, y: 660 },
+          { text: 'Dedicated Computer Science and Engineering undergraduate specializing in Robotics,', size: 10.5, bold: false, y: 643 },
+          { text: 'Embedded Systems, and C/C++ development. Experienced in designing autonomous', size: 10.5, bold: false, y: 629 },
+          { text: 'aerial and terrestrial robotic platforms for disaster response and exploration.', size: 10.5, bold: false, y: 615 },
+
+          { text: 'EDUCATION', size: 12.5, bold: true, y: 586 },
+          { text: 'Bachelor of Science in Computer Science & Engineering (CSE)', size: 11, bold: true, y: 569 },
+          { text: 'Daffodil International University  |  Currently in 7th Semester', size: 10.5, bold: false, y: 554 },
+
+          { text: 'KEY ENGINEERING PROJECTS', size: 12.5, bold: true, y: 524 },
+          { text: '1. Autonomous Firefighting Drone - VULCAN', size: 11, bold: true, y: 506 },
+          { text: '   - Engineered an autonomous UAV tailored for rapid fire detection and suppression.', size: 10.2, bold: false, y: 491 },
+          { text: '   - Integrated thermal/flame sensing, flight stabilization, and payload release logic.', size: 10.2, bold: false, y: 477 },
+
+          { text: '2. 6-Wheel Rocker-Bogie Rover', size: 11, bold: true, y: 453 },
+          { text: '   - Designed and built an all-terrain suspension rover inspired by planetary exploration.', size: 10.2, bold: false, y: 438 },
+          { text: '   - Developed motor control firmware and telemetry systems for rough-terrain traversal.', size: 10.2, bold: false, y: 424 },
+
+          { text: 'ACHIEVEMENTS & COMPETITIONS', size: 12.5, bold: true, y: 394 },
+          { text: '- WICE 2026 International Round (World Invention Competition and Exhibition)', size: 10.5, bold: false, y: 377 },
+          { text: '  Selected to represent innovation in autonomous robotics and embedded engineering.', size: 10.2, bold: false, y: 363 },
+
+          { text: 'TECHNICAL SKILLS', size: 12.5, bold: true, y: 333 },
+          { text: '- Programming Languages: C, C++, Python, Embedded C', size: 10.5, bold: false, y: 316 },
+          { text: '- Hardware & Robotics: Microcontrollers (Arduino, ESP32, STM32), Flight Controllers,', size: 10.5, bold: false, y: 301 },
+          { text: '  Motor Drivers, Sensor Fusion, Autonomous Navigation, PCB & Circuit Prototyping', size: 10.5, bold: false, y: 287 }
+        ];
+
+        let stream = 'BT\n';
+        for (const item of lines) {
+          const fontTag = item.bold ? '/F2' : '/F1';
+          stream += `${fontTag} ${item.size} Tf\n`;
+          stream += `1 0 0 1 54 ${item.y} Tm\n`;
+          stream += `(${escapePdfText(item.text)}) Tj\n`;
+        }
+        stream += 'ET\n';
+
+        const objects = [
+          '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+          '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+          '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\nendobj\n',
+          '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
+          '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n',
+          `6 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}endstream\nendobj\n`
+        ];
+
+        let pdf = '%PDF-1.4\n';
+        const offsets = [0];
+        for (const obj of objects) {
+          offsets.push(pdf.length);
+          pdf += obj;
+        }
+
+        const xrefStart = pdf.length;
+        pdf += `xref\n0 ${objects.length + 1}\n`;
+        pdf += '0000000000 65535 f \n';
+        for (let i = 1; i < offsets.length; i++) {
+          pdf += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+        }
+        pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+
+        return pdf;
+      }
+
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const fileName = 'Omor_Faruk_Rifat_CV.pdf';
+        const pdfContent = buildCvPdfString();
+        const isLocalFile = window.location.protocol === 'file:';
+
+        try {
+          if (!isLocalFile && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+            const blob = new Blob([pdfContent], { type: 'application/pdf' });
+            const blobUrl = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = blobUrl;
+            link.download = fileName;
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+          } else {
+            const dataUri = 'data:application/pdf;base64,' + btoa(pdfContent);
+            const link = document.createElement('a');
+            link.href = dataUri;
+            link.download = fileName;
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+          }
+
+          showToast('Downloading Omor_Faruk_Rifat_CV.pdf...');
+        } catch (err) {
+          try {
+            const fallbackUri = 'data:application/pdf;base64,' + btoa(pdfContent);
+            window.open(fallbackUri, '_blank');
+            showToast('Opening Omor_Faruk_Rifat_CV.pdf...');
+          } catch (fallbackErr) {
+            console.error('Failed to generate CV PDF:', fallbackErr);
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
